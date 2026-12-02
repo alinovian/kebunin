@@ -9,49 +9,33 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TentangRouteImport } from './routes/tentang'
-import { Route as FiturRouteImport } from './routes/fitur'
-import { Route as FaqRouteImport } from './routes/faq'
-import { Route as CaraKerjaRouteImport } from './routes/cara-kerja'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AdminRouteImport } from './routes/admin'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AdminIndexRouteImport } from './routes/admin.index'
-import { Route as AdminTokoRouteImport } from './routes/admin.toko'
-import { Route as AdminTanamanRouteImport } from './routes/admin.tanaman'
-import { Route as AdminPenggunaRouteImport } from './routes/admin.pengguna'
-import { Route as AdminLoginRouteImport } from './routes/admin.login'
-import { Route as AdminAdminRouteImport } from './routes/admin.admin'
-import { Route as AuthenticatedTokoRouteImport } from './routes/_authenticated/toko'
-import { Route as AuthenticatedScanRouteImport } from './routes/_authenticated/scan'
-import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
-import { Route as AuthenticatedJadwalRouteImport } from './routes/_authenticated/jadwal'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CaraKerjaRouteImport } from './routes/cara-kerja'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as FiturRouteImport } from './routes/fitur'
+import { Route as TentangRouteImport } from './routes/tentang'
 import { Route as AuthenticatedBerandaRouteImport } from './routes/_authenticated/beranda'
+import { Route as AuthenticatedJadwalRouteImport } from './routes/_authenticated/jadwal'
+import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
+import { Route as AuthenticatedScanRouteImport } from './routes/_authenticated/scan'
+import { Route as AuthenticatedTokoRouteImport } from './routes/_authenticated/toko'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminAdminRouteImport } from './routes/admin.admin'
+import { Route as AdminLoginRouteImport } from './routes/admin.login'
+import { Route as AdminPenggunaRouteImport } from './routes/admin.pengguna'
+import { Route as AdminTanamanRouteImport } from './routes/admin.tanaman'
+import { Route as AdminTokoRouteImport } from './routes/admin.toko'
 
-const TentangRoute = TentangRouteImport.update({
-  id: '/tentang',
-  path: '/tentang',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FiturRoute = FiturRouteImport.update({
-  id: '/fitur',
-  path: '/fitur',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FaqRoute = FaqRouteImport.update({
-  id: '/faq',
-  path: '/faq',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CaraKerjaRoute = CaraKerjaRouteImport.update({
-  id: '/cara-kerja',
-  path: '/cara-kerja',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -59,58 +43,34 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const CaraKerjaRoute = CaraKerjaRouteImport.update({
+  id: '/cara-kerja',
+  path: '/cara-kerja',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminIndexRoute = AdminIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AdminRoute,
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AdminTokoRoute = AdminTokoRouteImport.update({
-  id: '/toko',
-  path: '/toko',
-  getParentRoute: () => AdminRoute,
+const FiturRoute = FiturRouteImport.update({
+  id: '/fitur',
+  path: '/fitur',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AdminTanamanRoute = AdminTanamanRouteImport.update({
-  id: '/tanaman',
-  path: '/tanaman',
-  getParentRoute: () => AdminRoute,
+const TentangRoute = TentangRouteImport.update({
+  id: '/tentang',
+  path: '/tentang',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AdminPenggunaRoute = AdminPenggunaRouteImport.update({
-  id: '/pengguna',
-  path: '/pengguna',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminLoginRoute = AdminLoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminAdminRoute = AdminAdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AuthenticatedTokoRoute = AuthenticatedTokoRouteImport.update({
-  id: '/toko',
-  path: '/toko',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedScanRoute = AuthenticatedScanRouteImport.update({
-  id: '/scan',
-  path: '/scan',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedProfilRoute = AuthenticatedProfilRouteImport.update({
-  id: '/profil',
-  path: '/profil',
+const AuthenticatedBerandaRoute = AuthenticatedBerandaRouteImport.update({
+  id: '/beranda',
+  path: '/beranda',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedJadwalRoute = AuthenticatedJadwalRouteImport.update({
@@ -118,10 +78,50 @@ const AuthenticatedJadwalRoute = AuthenticatedJadwalRouteImport.update({
   path: '/jadwal',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedBerandaRoute = AuthenticatedBerandaRouteImport.update({
-  id: '/beranda',
-  path: '/beranda',
+const AuthenticatedProfilRoute = AuthenticatedProfilRouteImport.update({
+  id: '/profil',
+  path: '/profil',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedScanRoute = AuthenticatedScanRouteImport.update({
+  id: '/scan',
+  path: '/scan',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedTokoRoute = AuthenticatedTokoRouteImport.update({
+  id: '/toko',
+  path: '/toko',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdminRoute = AdminAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPenggunaRoute = AdminPenggunaRouteImport.update({
+  id: '/pengguna',
+  path: '/pengguna',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminTanamanRoute = AdminTanamanRouteImport.update({
+  id: '/tanaman',
+  path: '/tanaman',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminTokoRoute = AdminTokoRouteImport.update({
+  id: '/toko',
+  path: '/toko',
+  getParentRoute: () => AdminRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -261,46 +261,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/tentang': {
-      id: '/tentang'
-      path: '/tentang'
-      fullPath: '/tentang'
-      preLoaderRoute: typeof TentangRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/fitur': {
-      id: '/fitur'
-      path: '/fitur'
-      fullPath: '/fitur'
-      preLoaderRoute: typeof FiturRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/faq': {
-      id: '/faq'
-      path: '/faq'
-      fullPath: '/faq'
-      preLoaderRoute: typeof FaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cara-kerja': {
-      id: '/cara-kerja'
-      path: '/cara-kerja'
-      fullPath: '/cara-kerja'
-      preLoaderRoute: typeof CaraKerjaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -310,74 +275,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/': {
-      id: '/admin/'
-      path: '/'
-      fullPath: '/admin/'
-      preLoaderRoute: typeof AdminIndexRouteImport
-      parentRoute: typeof AdminRoute
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/admin/toko': {
-      id: '/admin/toko'
-      path: '/toko'
-      fullPath: '/admin/toko'
-      preLoaderRoute: typeof AdminTokoRouteImport
-      parentRoute: typeof AdminRoute
+    '/cara-kerja': {
+      id: '/cara-kerja'
+      path: '/cara-kerja'
+      fullPath: '/cara-kerja'
+      preLoaderRoute: typeof CaraKerjaRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/admin/tanaman': {
-      id: '/admin/tanaman'
-      path: '/tanaman'
-      fullPath: '/admin/tanaman'
-      preLoaderRoute: typeof AdminTanamanRouteImport
-      parentRoute: typeof AdminRoute
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/admin/pengguna': {
-      id: '/admin/pengguna'
-      path: '/pengguna'
-      fullPath: '/admin/pengguna'
-      preLoaderRoute: typeof AdminPenggunaRouteImport
-      parentRoute: typeof AdminRoute
+    '/fitur': {
+      id: '/fitur'
+      path: '/fitur'
+      fullPath: '/fitur'
+      preLoaderRoute: typeof FiturRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/admin/login': {
-      id: '/admin/login'
-      path: '/login'
-      fullPath: '/admin/login'
-      preLoaderRoute: typeof AdminLoginRouteImport
-      parentRoute: typeof AdminRoute
+    '/tentang': {
+      id: '/tentang'
+      path: '/tentang'
+      fullPath: '/tentang'
+      preLoaderRoute: typeof TentangRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/admin/admin': {
-      id: '/admin/admin'
-      path: '/admin'
-      fullPath: '/admin/admin'
-      preLoaderRoute: typeof AdminAdminRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/_authenticated/toko': {
-      id: '/_authenticated/toko'
-      path: '/toko'
-      fullPath: '/toko'
-      preLoaderRoute: typeof AuthenticatedTokoRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/scan': {
-      id: '/_authenticated/scan'
-      path: '/scan'
-      fullPath: '/scan'
-      preLoaderRoute: typeof AuthenticatedScanRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/profil': {
-      id: '/_authenticated/profil'
-      path: '/profil'
-      fullPath: '/profil'
-      preLoaderRoute: typeof AuthenticatedProfilRouteImport
+    '/_authenticated/beranda': {
+      id: '/_authenticated/beranda'
+      path: '/beranda'
+      fullPath: '/beranda'
+      preLoaderRoute: typeof AuthenticatedBerandaRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/jadwal': {
@@ -387,12 +331,68 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedJadwalRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/beranda': {
-      id: '/_authenticated/beranda'
-      path: '/beranda'
-      fullPath: '/beranda'
-      preLoaderRoute: typeof AuthenticatedBerandaRouteImport
+    '/_authenticated/profil': {
+      id: '/_authenticated/profil'
+      path: '/profil'
+      fullPath: '/profil'
+      preLoaderRoute: typeof AuthenticatedProfilRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/scan': {
+      id: '/_authenticated/scan'
+      path: '/scan'
+      fullPath: '/scan'
+      preLoaderRoute: typeof AuthenticatedScanRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/toko': {
+      id: '/_authenticated/toko'
+      path: '/toko'
+      fullPath: '/toko'
+      preLoaderRoute: typeof AuthenticatedTokoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/admin': {
+      id: '/admin/admin'
+      path: '/admin'
+      fullPath: '/admin/admin'
+      preLoaderRoute: typeof AdminAdminRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/pengguna': {
+      id: '/admin/pengguna'
+      path: '/pengguna'
+      fullPath: '/admin/pengguna'
+      preLoaderRoute: typeof AdminPenggunaRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/tanaman': {
+      id: '/admin/tanaman'
+      path: '/tanaman'
+      fullPath: '/admin/tanaman'
+      preLoaderRoute: typeof AdminTanamanRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/toko': {
+      id: '/admin/toko'
+      path: '/toko'
+      fullPath: '/admin/toko'
+      preLoaderRoute: typeof AdminTokoRouteImport
+      parentRoute: typeof AdminRoute
     }
   }
 }
