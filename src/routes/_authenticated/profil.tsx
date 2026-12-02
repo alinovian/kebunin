@@ -26,6 +26,8 @@ import { useProfile, initials } from "@/hooks/use-profile";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useWeather } from "@/hooks/use-weather";
 import { updateProfile, updateAccount, updateUserProfileLocation } from "@/lib/api/db.functions";
+import { PanduanBerkebunModal } from "@/components/profil/PanduanBerkebunModal";
+import { NotifikasiModal } from "@/components/profil/NotifikasiModal";
 
 export const Route = createFileRoute("/_authenticated/profil")({
   head: () => ({
@@ -239,6 +241,9 @@ function ProfilPage() {
   const { profile, refetch: refetchProfile } = useProfile();
 
   const { settings, refetch } = useWeather();
+  const [guideOpen, setGuideOpen] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [unreadNotifications, setUnreadNotifications] = useState(0);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [autoLocation, setAutoLocation] = useState(true);
   const [desa, setDesa] = useState("");
@@ -883,8 +888,17 @@ function ProfilPage() {
   };
 
   const menu = [
-    { icon: BookOpen, label: "Panduan Berkebun" },
-    { icon: Bell, label: "Notifikasi" },
+    {
+      icon: BookOpen,
+      label: "Panduan Berkebun",
+      onClick: () => setGuideOpen(true),
+    },
+    {
+      icon: Bell,
+      label: "Notifikasi",
+      onClick: () => setNotificationsOpen(true),
+      badge: unreadNotifications > 0 ? unreadNotifications : undefined,
+    },
     {
       icon: Settings,
       label: "Pengaturan",
@@ -963,6 +977,11 @@ function ProfilPage() {
                   >
                     {m.label}
                   </span>
+                  {m.badge !== undefined && (
+                    <span className="px-2 py-0.5 text-[11px] font-bold rounded-full bg-primary text-primary-foreground">
+                      {m.badge}
+                    </span>
+                  )}
                   <ChevronRight className="size-5 text-muted-foreground" />
                 </button>
               </li>
@@ -1579,6 +1598,20 @@ function ProfilPage() {
           </div>
         </div>
       )}
+
+      <PanduanBerkebunModal
+        open={guideOpen}
+        onClose={() => setGuideOpen(false)}
+        userId={profile?.id}
+      />
+
+      <NotifikasiModal
+        open={notificationsOpen}
+        onClose={() => setNotificationsOpen(false)}
+        userId={profile?.id}
+        streak={profile?.streak ?? 0}
+        onUnreadCountChange={setUnreadNotifications}
+      />
     </AppShell>
   );
 }
